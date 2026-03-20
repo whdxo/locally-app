@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #ca4a28;
+  --color-primary-dark: #a33a1e;
+  --color-primary-light: #e8603c;
+  --color-icon-bg: #fff1e6;
+  --color-text-primary: #211a13;
+  --color-text-secondary: #59413b;
+  --color-text-on-primary: #fffbff;
+  --color-bg-main: #faf5ee;
+  --color-bg-sub: #f2eae0;
+  --color-ai-blue: #3b7dd8;
+  --color-ai-bg: #ebf3ff;
+  --color-emergency: #d93025;
+  --color-surface: #ffffff;
+  --color-border: #e5ddd4;
+  --shadow-card: 0px 8px 32px 0px rgba(168, 50, 18, 0.06);
+  --shadow-card-hover: 0px 12px 40px 0px rgba(168, 50, 18, 0.12);
+  --font-sans: var(--font-noto-kr), var(--font-manrope), sans-serif;
+  --font-manrope: var(--font-manrope-var), sans-serif;
+  --font-jakarta: var(--font-jakarta-var), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, body {
+  background-color: #faf5ee;
+  color: #211a13;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Mobile-first: max width centered */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  background-color: #faf5ee;
+  position: relative;
+}
+
+/* Scrollbar hide for horizontal scrolls */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Page padding bottom for bottom nav */
+.page-content {
+  padding-bottom: 84px;
+}
+
+/* Card tap animation */
+.tap-card {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+.tap-card:active {
+  transform: scale(0.97);
+}
+
+/* Shimmer for AI card loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #ebf3ff 25%, #d4e8ff 50%, #ebf3ff 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Heart save animation */
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+.heart-pop {
+  animation: heartPop 0.25s ease;
+}
+
+/* Bottom nav safe area */
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
